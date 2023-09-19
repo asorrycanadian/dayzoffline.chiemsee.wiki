@@ -6,7 +6,7 @@
 
 `template="dayzOffline.chiemsee"; // Mission to load on server startup. <MissionName>.<TerrainName>`
 
-3. Copy Chiemsee mod to your DayZServer directory.
+3. Copy Chiemsee mod to your DayZServer directory. Dont forget to add the bikey.
 
 4. Add Chiemsee mod to your server start.bat, or management software.
 
@@ -16,16 +16,3 @@
 2. Place new mission files in your mission folder.
 
 3. Navigate to dayzoffline.chiemsee\storage\data and delete types.001, types.002, and types.bin to reinitialize the loot table.
-
-# Updating Loot/Mapgrouppos (end-user)
-We strongly recommend you update mapgrouppos/mpgroupcluster xml's yourself after updates. It is likely we won't have time to update mission files for every hotfix and adjustment. 
-
-1)Edit init.c, found within your mission folder. Add these lines to the bottom of void main() :
-
-`GetCEApi().ExportProxyData( "7500 0 7500", 15000 );  // Generate mapgrouppos.xml`
-
-`GetCEApi().ExportClusterData();                    // Generate mapgroupcluster.xml`
-
-2. Start server, and an export folder will be created. dayzoffline.chiemsee/Storage/export. Within, your new XML's. This may take some time depending on system performance. 
-
-3. Stop server. Copy/paste your new .xml's to dayzoffline.chiemsee. Lastly, comment out the export line we added to init.c. Done :)
